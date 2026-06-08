@@ -1,0 +1,59 @@
+[workspace]
+members = [
+    "shared",
+    "broker",
+    "api-gateway",
+    "admin-service",
+    "payment-service",
+    "payment-monitor",
+    "bot-service",
+    "risk-service",
+    "data-service",
+    "exchange-connector",
+]
+default-members = [
+    "shared",
+    "broker",
+    "api-gateway",
+    "admin-service",
+    "payment-service",
+    "payment-monitor",
+    "bot-service",
+    "risk-service",
+    "data-service",
+    "exchange-connector",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Proprietary"
+rust-version = "1.86"
+
+[workspace.dependencies]
+aes-gcm = "0.10"
+anyhow = "1.0"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+dashmap = "6.1"
+dotenvy = "0.15"
+rand = "0.9"
+rust_decimal = { version = "1.39", features = ["serde"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tokio = { version = "1.48", features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+uuid = { version = "1.18", features = ["serde", "v4"] }
+
+[workspace.metadata.bot_trading_future]
+phase = "fase-0"
+conventions = [
+    "Gunakan kebab-case untuk nama crate, snake_case untuk modul, dan PascalCase untuk tipe publik.",
+    "Letakkan type lintas service di crate shared; service lain hanya bergantung pada shared untuk kontrak data.",
+    "Semua waktu disimpan dalam UTC dan semua angka finansial lintas boundary menggunakan rust_decimal::Decimal.",
+    "Handler HTTP tipis; business logic ditempatkan di module service atau domain yang relevan.",
+    "Gunakan shared::error::AppError sebagai error domain terpusat pada batas antar crate.",
+]

@@ -1,0 +1,6 @@
+msrv = "1.86.0"
+too-many-arguments-threshold = 8
+type-complexity-threshold = 300
+cognitive-complexity-threshold = 25
+enum-variant-name-threshold = 3
+doc-valid-idents = ["Axum", "Grafana", "PostgreSQL", "Prometheus", "Redis", "Tokio", "TimescaleDB", "WebSocket"]

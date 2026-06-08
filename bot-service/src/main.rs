@@ -1,0 +1,15 @@
+use anyhow::Result;
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    dotenvy::dotenv().ok();
+    shared::logging::init_tracing("bot-service");
+
+    tracing::info!(
+        service = "bot-service",
+        phase = "fase-0",
+        "service scaffold initialized"
+    );
+
+    Ok(())
+}
