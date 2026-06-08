@@ -1,8 +1,17 @@
 use serde::{Deserialize, Serialize};
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DropPolicy {
+    DropOldest,
+    DropNewest,
+    Block,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum TopicName {
+    BotCommand,
     OrderCmd,
     OrderCmdValidated,
     MarketData,
@@ -19,6 +28,7 @@ pub enum TopicName {
 impl TopicName {
     pub fn as_str(self) -> &'static str {
         match self {
+            Self::BotCommand => "bot.command",
             Self::OrderCmd => "order.cmd",
             Self::OrderCmdValidated => "order.cmd.validated",
             Self::MarketData => "market.data",
@@ -32,4 +42,28 @@ impl TopicName {
             Self::UserStopAll => "user.stop_all",
         }
     }
+
+    pub const fn all() -> [Self; 12] {
+        [
+            Self::BotCommand,
+            Self::OrderCmd,
+            Self::OrderCmdValidated,
+            Self::MarketData,
+            Self::BotSignal,
+            Self::RiskAlert,
+            Self::OrderFill,
+            Self::SystemEvent,
+            Self::PaymentEvent,
+            Self::BotPause,
+            Self::BotStop,
+            Self::UserStopAll,
+        ]
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TopicSpec {
+    pub topic: TopicName,
+    pub capacity: usize,
+    pub drop_policy: DropPolicy,
 }

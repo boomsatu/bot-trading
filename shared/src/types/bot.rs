@@ -25,6 +25,16 @@ pub enum BotLifecycleStatus {
     Error,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum BotCommandAction {
+    Create,
+    Update,
+    Start,
+    Stop,
+    Delete,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BotConfig {
     pub id: Uuid,
@@ -60,5 +70,23 @@ pub struct BotStatus {
     pub status: BotLifecycleStatus,
     pub pnl_today: Decimal,
     pub drawdown_pct: Decimal,
+    pub reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct BotCommand {
+    pub command_id: Uuid,
+    pub action: BotCommandAction,
+    pub bot_id: Uuid,
+    pub user_id: Uuid,
+    pub exchange_key_id: Option<Uuid>,
+    pub name: Option<String>,
+    pub exchange: Option<String>,
+    pub symbol: Option<String>,
+    pub strategy: Option<StrategyKind>,
+    pub config: Option<Value>,
+    pub risk_config: Option<Value>,
+    pub pause_on_ws_disconnect: Option<bool>,
+    pub requested_at: DateTime<Utc>,
     pub reason: Option<String>,
 }

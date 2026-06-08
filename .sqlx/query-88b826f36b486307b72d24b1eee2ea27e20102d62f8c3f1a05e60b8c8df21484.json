@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"count!\", MAX(close) AS \"max_close!\"\n             FROM candles\n             WHERE exchange = 'binance'\n               AND symbol = $1\n               AND interval = '1m'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "max_close!",
+        "type_info": "Numeric"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "88b826f36b486307b72d24b1eee2ea27e20102d62f8c3f1a05e60b8c8df21484"
+}

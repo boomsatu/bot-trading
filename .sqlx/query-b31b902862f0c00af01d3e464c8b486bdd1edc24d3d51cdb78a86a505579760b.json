@@ -1,0 +1,100 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                id, bot_id, user_id, exchange, symbol, order_id, side, qty, price, fee,\n                fee_asset, realized_pnl, strategy, executed_at\n             FROM trades\n             WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "bot_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "exchange",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "symbol",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "order_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "side",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "qty",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 8,
+        "name": "price",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 9,
+        "name": "fee",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 10,
+        "name": "fee_asset",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "realized_pnl",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 12,
+        "name": "strategy",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "executed_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "b31b902862f0c00af01d3e464c8b486bdd1edc24d3d51cdb78a86a505579760b"
+}

@@ -1,0 +1,112 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO trades (\n                bot_id, user_id, exchange, symbol, order_id, side, qty, price, fee,\n                fee_asset, realized_pnl, strategy, executed_at\n             )\n             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)\n             RETURNING\n                id, bot_id, user_id, exchange, symbol, order_id, side, qty, price, fee,\n                fee_asset, realized_pnl, strategy, executed_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "bot_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "exchange",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "symbol",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "order_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "side",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "qty",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 8,
+        "name": "price",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 9,
+        "name": "fee",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 10,
+        "name": "fee_asset",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "realized_pnl",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 12,
+        "name": "strategy",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "executed_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Numeric",
+        "Numeric",
+        "Numeric",
+        "Text",
+        "Numeric",
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "6242731b4195d21d455c523f7a9f603a420ddad5c8d9a9fcb30060073da526aa"
+}

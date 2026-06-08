@@ -1,0 +1,88 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                id, user_id, exchange_key_id, name, exchange, symbol, strategy,\n                config as \"config!: Json<Value>\",\n                risk_config as \"risk_config!: Json<Value>\",\n                status, created_at, updated_at\n             FROM bots\n             WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "exchange_key_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "exchange",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "symbol",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "strategy",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "config!: Json<Value>",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "risk_config!: Json<Value>",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 9,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 11,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "28e84afa16537fcb4af799bb0a2d8dd8157cfd061d6423b0d7d186560931a939"
+}

@@ -41,3 +41,15 @@ impl From<std::io::Error> for AppError {
         Self::Internal(value.to_string())
     }
 }
+
+impl From<sqlx::Error> for AppError {
+    fn from(value: sqlx::Error) -> Self {
+        Self::Database(value.to_string())
+    }
+}
+
+impl From<sqlx::migrate::MigrateError> for AppError {
+    fn from(value: sqlx::migrate::MigrateError) -> Self {
+        Self::Database(value.to_string())
+    }
+}

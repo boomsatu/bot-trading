@@ -9,11 +9,18 @@ rust-version.workspace = true
 aes-gcm.workspace = true
 base64.workspace = true
 chrono.workspace = true
+deadpool-redis.workspace = true
 rand.workspace = true
+redis.workspace = true
 rust_decimal.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+sqlx.workspace = true
 thiserror.workspace = true
+tokio.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
 uuid.workspace = true
+
+[dev-dependencies]
+mini-redis = "0.4"

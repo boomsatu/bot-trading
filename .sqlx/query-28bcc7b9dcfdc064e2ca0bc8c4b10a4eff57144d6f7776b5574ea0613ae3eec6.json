@@ -1,0 +1,77 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO risk_events (\n                bot_id, user_id, rule, value, threshold, action, detail, occurred_at\n             )\n             VALUES ($1, $2, $3, $4, $5, $6, $7, COALESCE($8, NOW()))\n             RETURNING\n                id, bot_id, user_id, rule, value, threshold, action,\n                detail as \"detail: Json<Value>\", occurred_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "bot_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "rule",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "value",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 5,
+        "name": "threshold",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 6,
+        "name": "action",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "detail: Json<Value>",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "occurred_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Numeric",
+        "Numeric",
+        "Text",
+        "Jsonb",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "28bcc7b9dcfdc064e2ca0bc8c4b10a4eff57144d6f7776b5574ea0613ae3eec6"
+}

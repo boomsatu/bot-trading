@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM candles WHERE exchange = 'binance' AND symbol = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "904c0be832f794cf3ec3c876b04a33f9b4a3d598826813015c9d7bc097716a25"
+}

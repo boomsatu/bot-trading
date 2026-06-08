@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT chain, last_block, updated_at\n             FROM payment_scan_checkpoints\n             WHERE chain = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "chain",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "last_block",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "77715cff51f37675ab4de838f6dd5a25a409e2c59f653932ada7b0a883d584c8"
+}

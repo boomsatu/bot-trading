@@ -27,4 +27,10 @@ docker compose down
 migrate:
 sqlx migrate run
 
+sqlx-prepare:
+	CARGO_INCREMENTAL=0 SQLX_OFFLINE=false cargo sqlx prepare --workspace -- --all-targets
+
+sqlx-check:
+	CARGO_INCREMENTAL=0 SQLX_OFFLINE=false cargo sqlx prepare --check --workspace -- --all-targets
+
 dev: compose-up check

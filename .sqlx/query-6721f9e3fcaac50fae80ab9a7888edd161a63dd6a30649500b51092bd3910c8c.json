@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO candles (exchange, symbol, interval, open_time, open, high, low, close, volume)\n             SELECT\n                'binance',\n                $1,\n                '1m',\n                NOW() - make_interval(mins => gs::int),\n                100::numeric,\n                101::numeric,\n                99::numeric,\n                100.5::numeric,\n                10::numeric\n             FROM generate_series(1, 1000) AS gs",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6721f9e3fcaac50fae80ab9a7888edd161a63dd6a30649500b51092bd3910c8c"
+}

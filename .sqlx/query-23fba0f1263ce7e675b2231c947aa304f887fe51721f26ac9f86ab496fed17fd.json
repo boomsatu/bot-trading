@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM payment_scan_checkpoints WHERE chain = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "23fba0f1263ce7e675b2231c947aa304f887fe51721f26ac9f86ab496fed17fd"
+}

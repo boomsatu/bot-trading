@@ -9,9 +9,20 @@ rust-version.workspace = true
 dashmap.workspace = true
 chrono.workspace = true
 serde.workspace = true
+futures-util = "0.3"
+redis.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
 tokio.workspace = true
 tracing.workspace = true
 uuid.workspace = true
 shared = { path = "../shared" }
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["async_tokio"] }
+
+mini-redis = "0.4"
+
+[[bench]]
+name = "broker_throughput"
+harness = false

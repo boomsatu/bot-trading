@@ -1885,84 +1885,84 @@ Format: **JSON structured log** (kompatibel dengan ELK / Loki)
 ### 📋 Fase 0 — Persiapan & Setup (Estimasi: 1 minggu)
 
 **Infrastruktur Awal**
-- [ ] Buat repository Git dengan struktur monorepo Cargo workspace
-- [ ] Setup `Cargo.toml` workspace dengan semua member crate
-- [ ] Buat `shared` crate: definisikan semua type (`OrderRequest`, `MarketTick`, `BotConfig`, dll.)
-- [ ] Setup `docker-compose.yml` untuk PostgreSQL + TimescaleDB, Redis
+- [x] Buat repository Git dengan struktur monorepo Cargo workspace
+- [x] Setup `Cargo.toml` workspace dengan semua member crate
+- [x] Buat `shared` crate: definisikan semua type (`OrderRequest`, `MarketTick`, `BotConfig`, dll.)
+- [x] Setup `docker-compose.yml` untuk PostgreSQL + TimescaleDB, Redis
 - [ ] Jalankan migrations awal (semua tabel + hypertable)
-- [ ] Setup `.env.example` dan dokumentasi konfigurasi
-- [ ] Setup CI pipeline (GitHub Actions): `cargo check`, `cargo test`, `cargo clippy`
-- [ ] Setup formatter: `rustfmt.toml`, pre-commit hooks
-- [ ] Buat `Makefile` untuk shortcut perintah umum (build, test, migrate, dev)
-- [ ] Setup logging library: `tracing` + `tracing-subscriber` (JSON format)
+- [x] Setup `.env.example` dan dokumentasi konfigurasi
+- [x] Setup CI pipeline (GitHub Actions): `cargo check`, `cargo test`, `cargo clippy`
+- [x] Setup formatter: `rustfmt.toml`, pre-commit hooks
+- [x] Buat `Makefile` untuk shortcut perintah umum (build, test, migrate, dev)
+- [x] Setup logging library: `tracing` + `tracing-subscriber` (JSON format)
 
 **Standar Kode**
-- [ ] Definisikan error type terpusat di `shared::error`
-- [ ] Pilih dan dokumentasikan conventions (naming, module structure)
-- [ ] Setup `clippy.toml` dengan rules yang disepakati
+- [x] Definisikan error type terpusat di `shared::error`
+- [x] Pilih dan dokumentasikan conventions (naming, module structure)
+- [x] Setup `clippy.toml` dengan rules yang disepakati
 
 ---
 
 ### 📋 Fase 1 — Core Infrastructure (Estimasi: 2 minggu)
 
 **Custom Message Broker**
-- [ ] Implementasi `Broker` struct dengan `DashMap<TopicName, broadcast::Sender>`
-- [ ] Definisikan semua `TopicName` enum
-- [ ] Implementasi `publish(topic, message)` dengan error handling
-- [ ] Implementasi `subscribe(topic)` → return `broadcast::Receiver`
-- [ ] Implementasi backpressure policy per topic (drop oldest/newest/block)
-- [ ] Unit test: publish-subscribe basic flow
-- [ ] Unit test: backpressure behavior saat consumer lambat
-- [ ] Benchmark: throughput pesan per detik per topic
-- [ ] Integrasi metric: `broker_messages_total`, `broker_queue_depth`
+- [x] Implementasi `Broker` struct dengan `DashMap<TopicName, broadcast::Sender>`
+- [x] Definisikan semua `TopicName` enum
+- [x] Implementasi `publish(topic, message)` dengan error handling
+- [x] Implementasi `subscribe(topic)` → return `broadcast::Receiver`
+- [x] Implementasi backpressure policy per topic (drop oldest/newest/block)
+- [x] Unit test: publish-subscribe basic flow
+- [x] Unit test: backpressure behavior saat consumer lambat
+- [x] Benchmark: throughput pesan per detik per topic
+- [x] Integrasi metric: `broker_messages_total`, `broker_queue_depth`
 
 **Redis Client**
-- [ ] Setup `deadpool-redis` connection pool
-- [ ] Buat abstraksi layer `RedisStore` untuk key-value operations
-- [ ] Implementasi semua key schema (session, price, bot state, rate limit, risk)
-- [ ] Unit test: set/get/delete/ttl operations
-- [ ] Test reconnect behavior saat Redis restart
+- [x] Setup `deadpool-redis` connection pool
+- [x] Buat abstraksi layer `RedisStore` untuk key-value operations
+- [x] Implementasi semua key schema (session, price, bot state, rate limit, risk)
+- [x] Unit test: set/get/delete/ttl operations
+- [x] Test reconnect behavior saat Redis restart
 
 **Database Layer**
-- [ ] Setup `sqlx` dengan compile-time query checking
-- [ ] Jalankan semua migrations di environment dev
-- [ ] Buat repository pattern untuk setiap tabel utama
-- [ ] Unit test: CRUD operations semua repository
-- [ ] Test TimescaleDB hypertable insert + query performa
+- [x] Setup `sqlx` dengan compile-time query checking
+- [x] Jalankan semua migrations di environment dev
+- [x] Buat repository pattern untuk setiap tabel utama
+- [x] Unit test: CRUD operations semua repository
+- [x] Test TimescaleDB hypertable insert + query performa
 
 ---
 
 ### 📋 Fase 2 — API Gateway (Estimasi: 2 minggu)
 
 **Server Setup**
-- [ ] Setup Axum server dengan Tower middleware stack
-- [ ] Implementasi `TraceLayer`, `TimeoutLayer`, `CorsLayer`, `CompressionLayer`
-- [ ] Setup graceful shutdown (handle SIGTERM)
-- [ ] Health check endpoint `GET /health`
+- [x] Setup Axum server dengan Tower middleware stack
+- [x] Implementasi `TraceLayer`, `TimeoutLayer`, `CorsLayer`, `CompressionLayer`
+- [x] Setup graceful shutdown (handle SIGTERM)
+- [x] Health check endpoint `GET /health`
 
 **Autentikasi**
-- [ ] Implementasi `POST /auth/login` → validasi email/password, return JWT
-- [ ] Implementasi `POST /auth/refresh` → validasi refresh token, return new JWT
-- [ ] Implementasi `POST /auth/logout` → invalidate session di Redis
-- [ ] Implementasi JWT middleware: extract & verify claims dari header
+- [x] Implementasi `POST /auth/login` → validasi email/password, return JWT
+- [x] Implementasi `POST /auth/refresh` → validasi refresh token, return new JWT
+- [x] Implementasi `POST /auth/logout` → invalidate session di Redis
+- [x] Implementasi JWT middleware: extract & verify claims dari header
 - [ ] Implementasi API Key middleware untuk 3rd party client
 - [ ] Unit test: valid JWT, expired JWT, invalid signature
-- [ ] Test: rate limit per user endpoint auth
+- [x] Test: rate limit per user endpoint auth
 
 **Bot Management Endpoints**
-- [ ] `GET /bots` — list bot milik user (dari DB)
-- [ ] `POST /bots` — validasi payload, simpan ke DB, publish ke bot-service
+- [x] `GET /bots` — list bot milik user (dari DB)
+- [x] `POST /bots` — validasi payload, simpan ke DB, publish ke bot-service
 - [ ] `GET /bots/:id` — detail bot + status runtime (dari Redis)
-- [ ] `PATCH /bots/:id` — update config (hanya saat bot stopped)
+- [x] `PATCH /bots/:id` — update config (hanya saat bot stopped)
 - [ ] `DELETE /bots/:id` — stop bot + hapus dari DB
-- [ ] `POST /bots/:id/start` — kirim start command ke bot-service
-- [ ] `POST /bots/:id/stop` — kirim stop command ke bot-service
+- [x] `POST /bots/:id/start` — kirim start command ke bot-service
+- [x] `POST /bots/:id/stop` — kirim stop command ke bot-service
 
 **Rate Limiting**
-- [ ] Implementasi sliding window rate limiter berbasis Redis
-- [ ] Konfigurasi limit per endpoint group (auth: 10/min, api: 100/min)
-- [ ] Return `429 Too Many Requests` dengan header `Retry-After`
-- [ ] Test: burst request, window expiry, per-user isolation
+- [x] Implementasi sliding window rate limiter berbasis Redis
+- [x] Konfigurasi limit per endpoint group (auth: 10/min, api: 100/min)
+- [x] Return `429 Too Many Requests` dengan header `Retry-After`
+- [x] Test: burst request, window expiry, per-user isolation
 
 **WebSocket Upgrade**
 - [ ] Implementasi WS upgrade handler di `GET /ws/stream`
@@ -1971,30 +1971,30 @@ Format: **JSON structured log** (kompatibel dengan ELK / Loki)
 - [ ] Test: koneksi masuk, auth failure, clean disconnect
 
 **Integration Test Fase 2**
-- [ ] Login → dapat JWT → akses endpoint terproteksi
-- [ ] CRUD bot end-to-end
-- [ ] Rate limit tercapai → 429 response
+- [x] Login → dapat JWT → akses endpoint terproteksi
+- [x] CRUD bot end-to-end
+- [x] Rate limit tercapai → 429 response
 
 ---
 
 ### 📋 Fase 3 — Exchange Connector (Estimasi: 2 minggu)
 
 **Trait & Abstraksi**
-- [ ] Definisikan `ExchangeConnector` trait di `exchange-connector/src/connector.rs`
+- [x] Definisikan `ExchangeConnector` trait di `exchange-connector/src/connector.rs`
 - [ ] Definisikan tipe-tipe: `OrderRequest`, `OrderResponse`, `Position`, `Balance`, `MarketDataStream`
 - [ ] Implementasi `WsTradingChannel` struct (shared logic): pending map (`DashMap<RequestId, oneshot::Sender>`), send queue, reconnect loop
-- [ ] Implementasi fallback logic: `place_order` → coba WSS → fallback REST jika WS down
+- [x] Implementasi fallback logic: `place_order` → coba WSS → fallback REST jika WS down
 - [ ] **Connectivity Management:**
-  - [ ] Implementasi `WsState` enum: `Disconnected`, `Connecting`, `Authenticating`, `Ready`, `Reconnecting { attempt, next_delay_secs }`, `CircuitOpen { until }`
+  - [x] Implementasi `WsState` enum: `Disconnected`, `Connecting`, `Authenticating`, `Ready`, `Reconnecting { attempt, next_delay_secs }`, `CircuitOpen { until }`
   - [ ] Implementasi multi-level detection: L1 TCP close, L2 Ping timeout (10s), L3 Message timeout (30s)
   - [ ] Implementasi exponential backoff + jitter reconnect loop (1s, 2s, 4s, 8s, 16s, max 60s)
   - [ ] Implementasi `CircuitBreaker`: sliding window 5 menit, threshold 5 disconnect → circuit open 5 menit → half-open test
   - [ ] Reject semua `pending` oneshot senders saat disconnect (tanpa silent hang)
   - [ ] Re-auth otomatis setelah reconnect (per-exchange: Binance `session.logon`, Bybit `op:auth`, OKX `op:login`)
 - [ ] **Idempotency Key:**
-  - [ ] Tambahkan `client_order_id: String` ke `OrderRequest` (format: `"{bot_id}-{signal_ts_ms}"`)
+  - [x] Tambahkan `client_order_id: String` ke `OrderRequest` (format: `"{bot_id}-{signal_ts_ms}"`)
   - [ ] Handle error duplikat per exchange: Bybit `110036`, OKX `51000` → treat as success
-  - [ ] Unit test: kirim order dengan `client_order_id` sama dua kali → tidak duplikat
+  - [x] Unit test: kirim order dengan `client_order_id` sama dua kali → tidak duplikat
 - [ ] **Bot Behavior saat Disconnect:**
   - [ ] Tambahkan `pause_on_ws_disconnect: bool` ke `StrategyConfig`
   - [ ] Scalping + Arbitrage: `true` → masuk state `WsWaiting` saat WS tidak Ready
@@ -2052,10 +2052,10 @@ Format: **JSON structured log** (kompatibel dengan ELK / Loki)
 ### 📋 Fase 4 — Risk Service (Estimasi: 1 minggu)
 
 **Core Guard**
-- [ ] Implementasi `RiskGuard` struct dengan `DashMap` untuk state per bot
+- [x] Implementasi `RiskGuard` struct dengan `DashMap` untuk state per bot
 - [ ] Subscribe ke `[order.cmd]` dan `[order.fill]` dari broker
-- [ ] Implementasi validasi rule: `check_drawdown`, `check_daily_loss`, `check_position_size`, `check_frequency`, `check_leverage`
-- [ ] PASS → forward order ke Exchange Connector
+- [x] Implementasi validasi rule: `check_drawdown`, `check_daily_loss`, `check_position_size`, `check_frequency`, `check_leverage`
+- [x] PASS → forward order ke Exchange Connector
 - [ ] REJECT → publish `risk.alert`, return error ke publisher
 
 **State Management**
@@ -2064,9 +2064,9 @@ Format: **JSON structured log** (kompatibel dengan ELK / Loki)
 - [ ] Reset daily PnL counter setiap 00:00 UTC
 
 **Aksi Otomatis**
-- [ ] Drawdown 80% → publish `bot.pause` command
-- [ ] Drawdown 100% → publish `bot.stop` command
-- [ ] Daily loss limit → publish `user.stop_all` command
+- [x] Drawdown 80% → publish `bot.pause` command
+- [x] Drawdown 100% → publish `bot.stop` command
+- [x] Daily loss limit → publish `user.stop_all` command
 
 **Test**
 - [ ] Unit test setiap rule: nilai di bawah threshold (PASS), di atas (REJECT)
@@ -2081,7 +2081,8 @@ Format: **JSON structured log** (kompatibel dengan ELK / Loki)
 - [ ] Implementasi `BotManager` dengan `DashMap<BotId, JoinHandle>`
 - [ ] `spawn_task(config)` — buat dan jalankan Tokio task untuk bot
 - [ ] `stop_task(bot_id)` — cancel task, update status ke DB
-- [ ] `list_running()` — return status semua bot aktif
+- [x] `list_running()` — return status semua bot aktif
+- [x] Consume `[bot.command]` untuk create/update/start/stop/delete runtime bot
 
 **Bot Task Loop**
 - [ ] Subscribe ke `[market.data]` dengan filter per symbol
@@ -2091,30 +2092,30 @@ Format: **JSON structured log** (kompatibel dengan ELK / Loki)
 - [ ] Graceful shutdown: tunggu posisi terbuka selesai (configurable)
 
 **Grid Strategy**
-- [ ] Implementasi `GridStrategy` struct, implement `Strategy` trait
-- [ ] Hitung grid levels saat init
-- [ ] Logic: harga melewati level bawah → buy signal; melewati level atas → sell signal
+- [x] Implementasi `GridStrategy` struct, implement `Strategy` trait
+- [x] Hitung grid levels saat init
+- [x] Logic: harga melewati level bawah → buy signal; melewati level atas → sell signal
 - [ ] Track level mana yang sudah terisi (state di BotState)
-- [ ] Unit test: evaluasi berbagai skenario harga
+- [x] Unit test: evaluasi berbagai skenario harga
 
 **DCA Strategy**
-- [ ] Implementasi `DcaStrategy`
-- [ ] Trigger berbasis persentase drop dari referensi harga
-- [ ] Track jumlah order DCA yang sudah dilakukan (max_orders)
-- [ ] Take profit saat harga naik ke target dari average entry
+- [x] Implementasi `DcaStrategy`
+- [x] Trigger berbasis persentase drop dari referensi harga
+- [x] Track jumlah order DCA yang sudah dilakukan (max_orders)
+- [x] Take profit saat harga naik ke target dari average entry
 - [ ] Unit test: drop trigger, TP trigger, max orders hit
 
 **Scalping Strategy**
-- [ ] Implementasi `ScalpingStrategy`
+- [x] Implementasi `ScalpingStrategy`
 - [ ] Hitung momentum dalam window waktu
 - [ ] Entry jika spread dan momentum memenuhi threshold
-- [ ] Exit: TP, SL, atau max_hold_secs
+- [x] Exit: TP, SL, atau max_hold_secs
 - [ ] Unit test: entry condition, TP/SL exit
 
 **Arbitrage Strategy** (opsional fase ini)
-- [ ] Implementasi `ArbitrageStrategy`
+- [x] Implementasi `ArbitrageStrategy`
 - [ ] Subscribe market.data dari dua exchange sekaligus
-- [ ] Hitung spread antar exchange
+- [x] Hitung spread antar exchange
 - [ ] Eksekusi simultaneous jika spread > threshold dan dalam batas waktu
 - [ ] Unit test: spread calculation, execution timing
 

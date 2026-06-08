@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                bot_id, user_id, equity, unrealized_pnl, realized_pnl, drawdown_pct, snapshot_at\n             FROM pnl_snapshots\n             WHERE bot_id = $1\n             ORDER BY snapshot_at ASC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "bot_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "equity",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 3,
+        "name": "unrealized_pnl",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 4,
+        "name": "realized_pnl",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 5,
+        "name": "drawdown_pct",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 6,
+        "name": "snapshot_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "0730dd40fc2a694fd46da3d29f34231a2fb60c015cf983ae5f1567cf0c62a3f8"
+}

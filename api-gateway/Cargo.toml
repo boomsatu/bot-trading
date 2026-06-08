@@ -7,7 +7,22 @@ rust-version.workspace = true
 
 [dependencies]
 anyhow.workspace = true
+argon2 = { version = "0.5", features = ["std"] }
+async-trait = "0.1"
+axum = { version = "0.8", features = ["http1", "json", "tokio"] }
+chrono.workspace = true
+deadpool-redis.workspace = true
 dotenvy.workspace = true
+jsonwebtoken = "9"
+redis.workspace = true
+rust_decimal.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
 tokio.workspace = true
+tower = { version = "0.5", features = ["timeout", "util"] }
+tower-http = { version = "0.6", features = ["compression-gzip", "cors", "trace"] }
 tracing.workspace = true
+broker = { path = "../broker" }
 shared = { path = "../shared" }
+uuid.workspace = true
